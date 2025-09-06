@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Smartlink</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="generateSmartlink()">Generate</button>
+    <textarea id="result" readonly></textarea>
+
+    <script>
+        // Fungsi untuk membuat subdomain acak
+        function generateRandomSubdomain() {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let subdomain = '';
+            for (let i = 0; i < 8; i++) {
+                subdomain += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return subdomain;
+        }
+
+        function generateSmartlink() {
+            // Parameter dasar dari smartlink
+            const baseParams = "utm_source=da57dc555e50572d&ban=other&j1=1&s1=188302&s2=2150610&s3=TFORCE&click_id=TFORCE";
+            
+            // Tambahkan parameter unik berdasarkan timestamp
+            const uniqueId = Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+            const params = `${baseParams}&unique_id=${uniqueId}`;
+            
+            // Encode ke base64
+            const base64Encoded = btoa(params);
+            
+            // Buat subdomain acak
+            const subdomain1 = generateRandomSubdomain();
+            const subdomain2 = generateRandomSubdomain();
+            
+            // Buat smartlink dengan dua domain dan subdomain acak
+            const smartlink1 = `http://${subdomain1}.allisonestella.sbs/a/${base64Encoded}`;
+            const smartlink2 = `http://${subdomain2}.alianakelsey.biz/a/${base64Encoded}`;
+            
+            // Tampilkan kedua smartlink di textarea
+            document.getElementById('result').value = `Smartlink 1: ${smartlink1}\nSmartlink 2: ${smartlink2}`;
+        }
+    </script>
+</body>
+</html>
